@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AeroBayes: AI/ML Turbofan Fault Diagnosis System using Bayesian Inference (NASA CMAPSS). Aligned with SDG 9.">
+    <title>AeroBayes | Turbofan Diagnostic System</title>
+    <!-- Google Fonts: Inter for UI, Orbitron for data/aerospace feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">AB</div>
+                <h1 class="logo-text">AeroBayes</h1>
+            </div>
+            
+            <div class="sdg-badge">
+                <div class="sdg-icon">9</div>
+                <div class="sdg-info">
+                    <span class="sdg-title">SDG 9 Aligned</span>
+                    <span class="sdg-desc">Industry & Innovation</span>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active"><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#telemetry">Live Telemetry</a></li>
+                <li><a href="#bayesian">Bayesian Network</a></li>
+                <li><a href="#reports">Diagnostic Reports</a></li>
+            </ul>
+
+            <div class="system-status">
+                <div class="status-indicator active"></div>
+                <span>System Online</span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h2 class="page-title">Fleet Diagnostics Overview</h2>
+                    <p class="subtitle">Real-time Bayesian Inference Engine (NASA CMAPSS Model)</p>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" id="btn-simulate">Start Simulation</button>
+                    <button class="btn btn-secondary" id="btn-reset">Reset</button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                
+                <!-- Engine Health Overview -->
+                <section class="card health-card">
+                    <div class="card-header">
+                        <h3>Engine Health Score</h3>
+                    </div>
+                    <div class="health-display">
+                        <div class="circular-progress" id="health-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="bg-circle" cx="50" cy="50" r="45"></circle>
+                                <circle class="progress-circle" id="health-progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="health-value">
+                                <span id="health-score-text">100</span>%
+                            </div>
+                        </div>
+                        <div class="rul-info">
+                            <span class="rul-label">Predicted RUL</span>
+                            <span class="rul-value"><span id="rul-text">190</span> Cycles</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bayesian Probabilities -->
+                <section class="card bayesian-card">
+                    <div class="card-header">
+                        <h3>Posterior Fault Probabilities</h3>
+                        <span class="badge">Bayesian Network</span>
+                    </div>
+                    <div class="probability-list">
+                        <div class="prob-item">
+                            <div class="prob-header">
+                                <span>HPC Degradation (High-Pressure Compressor)</span>
+                                <span class="prob-val" id="prob-hpc">0.05</span>
+                            </div>
+                            <div class="prob-bar-container">
+                                <div class="prob-bar" id="bar-hpc" style="width: 5%"></div>
+                            </div>
+                        </div>
+                        <div class="prob-item">
+                            <div class="prob-header">
+                                <span>Fan Degradation</span>
+                                <span class="prob-val" id="prob-fan">0.02</span>
+                            </div>
+                            <div class="prob-bar-container">
+                                <div class="prob-bar" id="bar-fan" style="width: 2%"></div>
+                            </div>
+                        </div>
+                        <div class="prob-item">
+                            <div class="prob-header">
+                                <span>LPT Degradation (Low-Pressure Turbine)</span>
+                                <span class="prob-val" id="prob-lpt">0.01</span>
+                            </div>
+                            <div class="prob-bar-container">
+                                <div class="prob-bar" id="bar-lpt" style="width: 1%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Live Telemetry -->
+                <section class="card telemetry-card">
+                    <div class="card-header">
+                        <h3>Live Sensor Telemetry</h3>
+                        <div class="sensor-status">
+                            <span class="live-dot"></span> Streaming
+                        </div>
+                    </div>
+                    <div class="sensors-grid">
+                        
+                        <div class="sensor-box">
+                            <div class="sensor-title">T50 (Temperature at LPT)</div>
+                            <div class="sensor-val"><span id="sensor-t50">1400.0</span> <span class="unit">°R</span></div>
+                            <div class="sensor-graph" id="graph-t50">
+                                <!-- Sparkline generated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="sensor-box">
+                            <div class="sensor-title">Ps30 (Static Pressure at HPC)</div>
+                            <div class="sensor-val"><span id="sensor-ps30">47.0</span> <span class="unit">psia</span></div>
+                            <div class="sensor-graph" id="graph-ps30"></div>
+                        </div>
+
+                        <div class="sensor-box">
+                            <div class="sensor-title">Nc (Core Speed)</div>
+                            <div class="sensor-val"><span id="sensor-nc">9000.0</span> <span class="unit">rpm</span></div>
+                            <div class="sensor-graph" id="graph-nc"></div>
+                        </div>
+
+                        <div class="sensor-box warning-pulse" id="box-vib">
+                            <div class="sensor-title">BPR (Bypass Ratio)</div>
+                            <div class="sensor-val"><span id="sensor-bpr">8.4</span> <span class="unit">-</span></div>
+                            <div class="sensor-graph" id="graph-bpr"></div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Model Info / Logs -->
+                <section class="card log-card">
+                    <div class="card-header">
+                        <h3>Inference Logs</h3>
+                    </div>
+                    <div class="log-container" id="log-container">
+                        <div class="log-entry sys">System initialized. Awaiting simulation start...</div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
